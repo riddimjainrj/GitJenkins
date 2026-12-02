@@ -1,1 +1,1 @@
-print("Connecting Github to Jenkins")
+print("Connecting Github to Jenkinsh test with git ")
