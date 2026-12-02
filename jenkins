@@ -9,15 +9,15 @@ pipeline {
                     $class: 'GitSCM',
                     branches: [[name: 'main']],
                     extensions: [],
-                    userRemoteConfigs: [[url: 'https://github.com/saruti1/repo.git']]
+                    userRemoteConfigs: [[url: 'https://github.com/riddimjainrj/GitJenkins.git']]
                 ])
             }
         }
 
         stage('Build') {
             steps {
-                git branch: 'main', url: 'https://github.com/saruti1/repo.git'
-                bat 'python helloworld.py'
+                git branch: 'main', url: 'https://github.com/riddimjainrj/GitJenkins.git'
+                bat 'python Hello.py'
             }
         }
 
@@ -37,12 +37,12 @@ pipeline {
                 echo 'Building Docker image...'
 
                 // Build Docker image
-                bat 'docker build -t myapp:latest .'
+                bat 'docker build -t firstpipeline:latest .'
 
                 echo 'Running Docker container...'
 
                 // Run Docker container
-                bat 'docker run -d --name myapp_container11 myapp:latest'
+                bat 'docker run -d --name firstpipeline_container11 myapp:latest'
 
                 echo 'Docker deployment completed!'
             }
