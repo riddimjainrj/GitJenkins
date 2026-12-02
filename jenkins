@@ -42,7 +42,7 @@ pipeline {
                 echo 'Running Docker container...'
 
                 // Run Docker container
-                bat 'docker run -d --name firstpipeline_container11 myapp:latest'
+                bat 'docker run -d --name firstpipeline_container22 hello:latest'
 
                 echo 'Docker deployment completed!'
             }
